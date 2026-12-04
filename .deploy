@@ -12,7 +12,7 @@
     ],
     "artifacts": {
         "docker": [
-            "coe-ecr-geofence:{{gitsha}}"
+            "tak-vpc-{{stack}}-cloudtak-geofence:{{gitsha}}"
         ]
     }
 }

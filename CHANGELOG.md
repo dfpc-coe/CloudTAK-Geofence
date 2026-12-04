@@ -12,6 +12,12 @@
 
 ### Pending Release
 
+### v1.2.0 - 2026-12-04
+
+- :arrow_up: Update Tile38@1.38.0
+- :rocket: Add TLS Policy
+- :rocket: Push & deploy images from the per-environment `tak-vpc-<environment>-cloudtak-geofence` ECR repository
+
 ### v1.1.1 - 2026-11-24
 
 - :arrow_up: Update all GH Action Dependencies to latest versions

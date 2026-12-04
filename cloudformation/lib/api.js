@@ -79,7 +79,8 @@ const Resources = {
             }],
             LoadBalancerArn: cf.ref('ELB'),
             Port: 9851,
-            Protocol: 'TLS'
+            Protocol: 'TLS',
+            SslPolicy: 'ELBSecurityPolicy-TLS13-1-2-2021-06'
         }
     },
     TargetGroup9851: {
@@ -121,7 +122,7 @@ const Resources = {
             }],
             ContainerDefinitions: [{
                 Name: 'api',
-                Image: cf.join([cf.accountId, '.dkr.ecr.', cf.region, '.amazonaws.com/coe-ecr-geofence:', cf.ref('GitSha')]),
+                Image: cf.join([cf.accountId, '.dkr.ecr.', cf.region, '.amazonaws.com/tak-vpc-', cf.ref('Environment'), '-cloudtak-geofence:', cf.ref('GitSha')]),
                 MountPoints: [{
                     ContainerPath: '/data',
                     SourceVolume: cf.stackName
@@ -172,7 +173,7 @@ const Resources = {
             TaskRoleArn: cf.getAtt('TaskRole', 'Arn'),
             ContainerDefinitions: [{
                 Name: 'task',
-                Image: cf.join([cf.accountId, '.dkr.ecr.', cf.region, '.amazonaws.com/coe-ecr-geofence:', cf.ref('GitSha')]),
+                Image: cf.join([cf.accountId, '.dkr.ecr.', cf.region, '.amazonaws.com/tak-vpc-', cf.ref('Environment'), '-cloudtak-geofence:', cf.ref('GitSha')]),
                 PortMappings: [{
                     ContainerPort: 9851,
                     Protocol: 'tcp'
